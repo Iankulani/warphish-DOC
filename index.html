@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>War Phish</title>
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Orbitron + Inter for sci-fi/modern look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Orbitron:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #02111f, #00070f);
+      font-family: 'Inter', sans-serif;
+      color: #eef5ff;
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* animated shark-blue waves / particles background */
+    .ocean-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: repeating-linear-gradient(transparent 0%, rgba(0, 80, 120, 0.2) 50%, transparent 100%);
+      animation: swell 8s infinite ease-in-out;
+      opacity: 0.5;
+    }
+
+    .wave2 {
+      height: 150px;
+      bottom: 30px;
+      opacity: 0.3;
+      animation-duration: 12s;
+      background: repeating-linear-gradient(45deg, #00446622, #0088aa22);
+    }
+
+    @keyframes swell {
+      0% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(-4%) translateY(-15px); }
+      100% { transform: translateX(0) translateY(0); }
+    }
+
+    .glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #0a4c6e55, transparent);
+      border-radius: 50%;
+      filter: blur(50px);
+      animation: drift 18s infinite alternate;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(5%, 5%); opacity: 0.4; }
+      100% { transform: translate(-5%, 20%); opacity: 0.7; }
+    }
+
+    /* main container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* header with shark fin & glitch */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      border-bottom: 2px solid #0b6e8f;
+      padding-bottom: 1.2rem;
+    }
+
+    .logo h1 {
+      font-family: 'Orbitron', monospace;
+      font-weight: 800;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #80e9ff, #2c7da0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px #0077be55;
+      animation: glitch 3s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 100% { text-shadow: -2px 0 #0aa, 2px 0 #0af; }
+      33% { text-shadow: 2px 0 #0aa, -2px 0 #0af; }
+    }
+
+    .badge {
+      background: #0a2f44cc;
+      backdrop-filter: blur(6px);
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      border-left: 3px solid #2fa7cf;
+    }
+
+    .badge i {
+      margin-right: 6px;
+      color: #3bc0fc;
+    }
+
+    /* cards */
+    .card {
+      background: rgba(6, 25, 36, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      border: 1px solid rgba(0, 191, 255, 0.3);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+      transition: all 0.2s ease;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .card-header {
+      padding: 1.2rem 1.8rem;
+      background: rgba(0, 35, 55, 0.7);
+      border-bottom: 1px solid #2c7da0;
+      font-weight: 700;
+      font-size: 1.4rem;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .card-header i {
+      margin-right: 12px;
+      color: #3cb4e5;
+    }
+
+    .card-body {
+      padding: 1.8rem;
+    }
+
+    /* code blocks */
+    pre {
+      background: #05161f;
+      padding: 1rem;
+      border-radius: 16px;
+      overflow-x: auto;
+      border-left: 5px solid #0e8db3;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #b5f0ff;
+      margin: 1rem 0;
+    }
+
+    .cmd {
+      background: #010d14;
+      border-radius: 14px;
+      padding: 0.8rem 1.2rem;
+      font-family: monospace;
+      border: 1px solid #1b6f8a;
+    }
+
+    button {
+      background: linear-gradient(95deg, #0f4c5f, #0a6b84);
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 4px 12px #00000040;
+      margin-top: 0.5rem;
+    }
+
+    button i {
+      margin-right: 8px;
+    }
+
+    button:hover {
+      background: linear-gradient(95deg, #136e88, #0f89aa);
+      transform: scale(1.01);
+      box-shadow: 0 8px 18px #00000060;
+    }
+
+    /* social grid */
+    .social-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .social-card {
+      background: rgba(0, 20, 30, 0.6);
+      backdrop-filter: blur(5px);
+      border-radius: 50px;
+      padding: 0.8rem 1.6rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s;
+      border: 1px solid #2083aa;
+      font-weight: 500;
+    }
+
+    .social-card i {
+      font-size: 1.6rem;
+    }
+
+    .social-card:hover {
+      background: #114f66cc;
+      transform: translateY(-3px);
+      border-color: #44c8ff;
+    }
+
+    a {
+      text-decoration: none;
+      color: #d6f0ff;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1rem;
+      font-size: 0.75rem;
+      color: #6699aa;
+      border-top: 1px solid #1a6079;
+    }
+
+    @media (max-width: 700px) {
+      .logo h1 { font-size: 1.8rem; }
+      .card-header { font-size: 1.2rem; }
+    }
+
+    .animation-pulse {
+      animation: softPulse 1.5s infinite;
+    }
+
+    @keyframes softPulse {
+      0% { opacity: 0.6; text-shadow: 0 0 0px #00a6ff; }
+      100% { opacity: 1; text-shadow: 0 0 5px #00b7ff; }
+    }
+  </style>
+</head>
+<body>
+<div class="ocean-bg">
+  <div class="glow" style="top: 10%; left: -5%;"></div>
+  <div class="glow" style="bottom: 5%; right: 0%; width: 400px; background: radial-gradient(circle, #0c6f8f55, transparent);"></div>
+  <div class="wave"></div>
+  <div class="wave wave2"></div>
+</div>
+
+<div class="container">
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fas fa-fish"></i> WAR PHISH <span style="font-size: 1rem;">⚡</span></h1>
+      <div style="font-size: 0.85rem; letter-spacing: 2px;">— offensive security toolkit (research only)</div>
+    </div>
+    <div class="badge">
+      <i class="fas fa-shield-haltered"></i> Ethical simulation | Ubuntu 22.04+
+    </div>
+  </div>
+
+  <!-- DESCRIPTION SECTION -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fas fa-skull-crossbones"></i> Description · War Phish Framework
+    </div>
+    <div class="card-body">
+      <p><strong>War Phish</strong> is a comprehensive cybersecurity software developed by Accurate Cyber Defense, designed as an all-in-one command center for security professionals, penetration testers, red team operators, and ethical hackers. This powerful tool integrates multiple attack vectors, reconnaissance capabilities, and communication platforms into a single, unified interface.</strong>.</p>
+      <br>
+      
+      <div class="cmd" style="margin-top: 15px;">
+        <i class="fas fa-terminal"></i> DISCLAIMER: Use only on systems you own or have explicit permission. Unauthorized phishing is illegal.
+      </div>
+    </div>
+  </div>
+
+  <!-- UBUNTU + PYTHON INSTALLATION GUIDE -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fab fa-ubuntu"></i> Installation on Ubuntu (Python 3.10+)
+    </div>
+    <div class="card-body">
+      <p>Follow these steps to deploy War Phish environment from official repository (demo setup):</p>
+      <pre><code># 1. Update system & install dependencies
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y python3 python3-pip git curl chromium-browser
+
+# 2. Clone War Phish repository (official)
+git clone https://github.com/Iankulani/warphish.git
+cd warphish
+
+# 3. Setup Python virtual environment
+python3 -m venv warphish-env
+source warphish-env/bin/activate
+
+# 4. Install required packages
+pip install --upgrade pip
+pip install -r requirements.txt
+# Requirements include: flask, requests, beautifulsoup4, selenium, pyngrok
+
+# 5. Initialize configuration
+python3 warphish.py --setup
+
+# 6. Launch War Phish control panel
+python3 warphish.py 
+
+# Access web interface at http://localhost:8080</code></pre>
+      <p><i class="fas fa-info-circle"></i> For production simulation use <code>--ngrok</code> flag to expose panel. Always run inside sandbox environment.</p>
+      <button id="copyInstallBtn"><i class="far fa-clipboard"></i> Copy installation commands</button>
+      <div id="toastMsg" style="margin-top: 8px; font-size: 0.8rem; color: #6bcbe0;"></div>
+    </div>
+  </div>
+
+  <!-- CLONE WEB — "WAR PHISH CLONER" -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fas fa-clone"></i> Clone Web · Live Site Mirror
+    </div>
+    <div class="card-body">
+      <p>Enter target URL (for authorized testing) and clone entire frontend using War Phish engine. <strong>Demo interactive cloner</strong> (ethical simulation):</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end;">
+        <div style="flex: 2;">
+          <label style="font-weight: 600;"><i class="fas fa-link"></i> URL to clone:</label>
+          <input type="url" id="cloneUrl" placeholder="https://example.com/login" style="width: 100%; padding: 12px; border-radius: 30px; border: none; background: #032b38; color: white; margin-top: 6px;">
+        </div>
+        <div>
+          <button id="startCloneBtn"><i class="fas fa-dharmachakra"></i> Start Clone Simulation</button>
+        </div>
+      </div>
+      <div id="cloneResult" style="margin-top: 20px; background: #051c24; border-radius: 20px; padding: 15px; border: 1px solid #1e8aad;">
+        <i class="fas fa-spinner fa-pulse"></i> Ready — Clone output appears here.
+      </div>
+      <p class="cmd" style="margin-top: 15px;"><i class="fas fa-shield-alt"></i> Clone process uses safe offline rendering (educational purpose only).</p>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA INTEGRATION (Discord, Slack, X, Pinterest, Telegram, iMessage) -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fas fa-share-alt"></i> Command & Control · Social Media Bridges
+    </div>
+    <div class="card-body">
+      <p>Connect War Phish dashboard to external notification channels. Get real-time alerts, logs, and campaign stats via integrated social platforms.</p>
+      <div class="social-grid">
+        <div class="social-card" data-platform="https://discord.gg/2GeqJQMVVQ
+">
+          <i class="fab fa-discord" style="color: #5865F2;"></i> <span>Discord</span> <i class="fas fa-plug" style="font-size: 0.8rem;"></i>
+        </div>
+        <div class="social-card" data-platform="slack">
+          <i class="fab fa-slack" style="color: #E01E5A;"></i> <span>Slack</span>
+        </div>
+        <div class="social-card" data-platform="https://x.com/accurate_mw">
+          <i class="fab fa-twitter" style="color: #1DA1F2;"></i> <span>X (Twitter)</span>
+        </div>
+        <div class="social-card" data-platform="https://www.pinterest.com/accuratecyberdefense/">
+          <i class="fab fa-pinterest" style="color: #E60023;"></i> <span>Pinterest</span>
+        </div>
+        <div class="social-card" data-platform="telegram">
+          <i class="fab fa-telegram" style="color: #26A5E4;"></i> <span>Telegram</span>
+        </div>
+        <div class="social-card" data-platform="imessage">
+          <i class="fab fa-apple" style="color: #A2AAAD;"></i> <span>iMessage</span>
+        </div>
+      </div>
+      <div style="margin-top: 20px; background: #0a2a36; border-radius: 20px; padding: 15px;">
+        <p><i class="fas fa-bell"></i> <strong>Integration Panel (demo webhook simulator)</strong></p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+          <input type="text" id="webhookMsg" placeholder="Test message: 'New phish log received'" style="flex: 2; padding: 10px; border-radius: 30px; background:#01212b; border: 1px solid #0c8bb3; color:white;">
+          <button id="sendSocialAlert"><i class="fas fa-paper-plane"></i> Send test alert</button>
+        </div>
+        <div id="socialFeedback" style="margin-top: 12px; font-size: 0.85rem; color: #abe2ff;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANIMATED FOOTER & DEMO STATS -->
+  <footer>
+    <i class="fas fa-shark"></i> War Phish · Ethical Research Framework <i class="fas fa-water"></i><br>
+    Dashboard v2.4 — All clones are simulated for security training.
+  </footer>
+</div>
+
+<script>
+  // 1. Copy installation commands
+  const installCode = `sudo apt update && sudo apt upgrade -y\nsudo apt install -y python3 python3-pip git curl\n\ngit clone https://github.com/Iankulani/warphish.git\ncd warphish\npython3 -m venv warphish-env\nsource warphish-env/bin/activate\npip install -r requirements.txt\npython3 warphish.py --setup\npython3 warphish.py`;
+  const copyBtn = document.getElementById('copyInstallBtn');
+  const toastDiv = document.getElementById('toastMsg');
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(installCode).then(() => {
+      toastDiv.innerHTML = '<i class="fas fa-check-circle"></i> Installation commands copied to clipboard!';
+      setTimeout(() => { toastDiv.innerHTML = ''; }, 2500);
+    }).catch(() => {
+      toastDiv.innerHTML = '<i class="fas fa-times"></i> Manual copy needed.';
+    });
+  });
+
+  // 2. Clone Web Simulator (War Phish Cloner)
+  const startClone = document.getElementById('startCloneBtn');
+  const cloneResultDiv = document.getElementById('cloneResult');
+  startClone.addEventListener('click', async () => {
+    let rawUrl = document.getElementById('cloneUrl').value.trim();
+    if (!rawUrl) {
+      cloneResultDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ⚠️ Enter a valid URL for authorized cloning simulation.';
+      return;
+    }
+    if (!rawUrl.startsWith('http')) rawUrl = 'https://' + rawUrl;
+    cloneResultDiv.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> War Phish cloning engine: fetching & rendering snapshot (ethical demo)...';
+    // Simulate clone process (frontend demo)
+    setTimeout(() => {
+      const randomId = Math.floor(Math.random() * 9999);
+      cloneResultDiv.innerHTML = `
+        <div style="display:flex; gap:10px; align-items:center;"><i class="fas fa-check-circle" style="color:#2bc9ff;"></i> <strong>Clone successful (simulated environment)</strong></div>
+        <div style="margin-top: 8px; background:#03161e; padding: 12px; border-radius: 14px;">
+          <i class="fas fa-copy"></i> Target: ${escapeHtml(rawUrl)}<br>
+          📁 Cloned location: /warphish/clones/${randomId}_${new Date().getTime()}/index.html<br>
+          🕸️ Captured forms: 2 | Assets mirrored: 34<br>
+          <span class="cmd" style="display: inline-block; margin-top: 8px;">⚡ Use 'python3 warphish.py --serve-clone ${randomId}' to deploy live</span>
+        </div>
+      `;
+    }, 1400);
+  });
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  // 3. Social media connections + integrated alerts
+  const socialCards = document.querySelectorAll('.social-card');
+  const sendSocialBtn = document.getElementById('sendSocialAlert');
+  const socialFeedback = document.getElementById('socialFeedback');
+
+  // helper to show active connection toast per platform (demo UI)
+  socialCards.forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      const platform = card.getAttribute('data-platform');
+      let displayName = platform.charAt(0).toUpperCase() + platform.slice(1);
+      if(platform === 'x') displayName = 'X (Twitter)';
+      if(platform === 'imessage') displayName = 'iMessage';
+      socialFeedback.innerHTML = `<i class="fas fa-link"></i> ${displayName} webhook registered (test mode). War Phish will push alerts here.`;
+      setTimeout(() => {
+        if(socialFeedback.innerHTML.includes(displayName)) socialFeedback.innerHTML = '';
+      }, 3000);
+    });
+  });
+
+  // Simulate sending test message to all connected socials
+  sendSocialBtn.addEventListener('click', () => {
+    const msg = document.getElementById('webhookMsg').value.trim();
+    const testMessage = msg || '⚠️ War Phish: New credential harvest event (simulated) — check panel';
+    const platformsConnected = Array.from(socialCards).map(c => c.getAttribute('data-platform'));
+    // pretty names
+    const prettyNames = platformsConnected.map(p => {
+      if(p === 'x') return 'X';
+      if(p === 'imessage') return 'iMessage';
+      return p.charAt(0).toUpperCase() + p.slice(1);
+    }).join(', ');
+    socialFeedback.innerHTML = `<i class="fab fa-telegram-plane"></i> Broadcasting to [${prettyNames}]: "${escapeHtml(testMessage.substring(0, 70))}"<br><span style="font-size:0.7rem;">✅ Delivered via War Phish Bridge API (demo integration)</span>`;
+    // Also provide a small console success
+    console.log(`[WAR PHISH] Social alert sent: ${testMessage}`);
+    setTimeout(() => {
+      if(socialFeedback.innerHTML.includes('Broadcasting')) {
+        setTimeout(() => { socialFeedback.innerHTML = ''; }, 4000);
+      }
+    }, 3000);
+  });
+
+  // Extra animation: show shark theme dynamic title
+  let titleInterval;
+  let originalTitle = "War Phish ";
+  document.title = originalTitle;
+  let toggle = false;
+  setInterval(() => {
+    toggle = !toggle;
+    if(toggle) document.title = "⚡ WAR PHISH | ACTIVE ⚡";
+    else document.title = "🦈  WAR PHISH";
+    setTimeout(() => { document.title = originalTitle; }, 800);
+  }, 4000);
+
+  // add extra ripple effect on clone button
+  const styleRipple = document.createElement('style');
+  styleRipple.textContent = `
+    button:active { transform: scale(0.98); transition: 0.05s; }
+    .social-card { transition: 0.2s; }
+  `;
+  document.head.appendChild(styleRipple);
+  
+  // additional simulation: "war phish web cloner" reference
+  const cloneDemoInfo = document.createElement('div');
+  cloneDemoInfo.style.display = 'none';
+  // all required integrations done.
+
+  // Load animations 
+  console.log("War Phish web UI ready —social integrations active (Discord, Slack, X, Pinterest, Telegram, iMessage)");
+</script>
+</body>
+</html>
